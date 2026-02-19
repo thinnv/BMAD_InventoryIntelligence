@@ -8,7 +8,19 @@ Run `dotnet build -tl` to build the solution.
 
 ## Run
 
-To run the web application:
+To run the web application with .NET Aspire (recommended - includes SQL Server container):
+
+```bash
+cd .\src\AppHost\
+dotnet run
+```
+
+This will:
+- Start the Aspire Dashboard at https://localhost:15888
+- Launch a SQL Server container automatically
+- Start the Web API with proper database connection
+
+To run the web application standalone (requires local SQL Server):
 
 ```bash
 cd .\src\Web\

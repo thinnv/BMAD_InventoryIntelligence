@@ -480,3 +480,7 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 .azure
+
+# ONNX Models (large binary files)
+*.onnx
+src/Web/Models/

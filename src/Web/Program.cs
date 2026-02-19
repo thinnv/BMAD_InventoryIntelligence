@@ -2,6 +2,9 @@ using InventoryIntelligence.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Add Aspire ServiceDefaults (OpenTelemetry, Health Checks, Service Discovery)
+builder.AddServiceDefaults();
+
 // Add services to the container.
 builder.AddKeyVaultIfConfigured();
 builder.AddApplicationServices();
@@ -9,6 +12,9 @@ builder.AddInfrastructureServices();
 builder.AddWebServices();
 
 var app = builder.Build();
+
+// Map Aspire default endpoints (health, liveness, etc.)
+app.MapDefaultEndpoints();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

@@ -3,6 +3,7 @@ using InventoryIntelligence.Domain.Entities;
 using InventoryIntelligence.Infrastructure.Identity;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -40,9 +41,8 @@ public class ApplicationDbContextInitialiser
     {
         try
         {
-            // See https://jasontaylor.dev/ef-core-database-initialisation-strategies
-            await _context.Database.EnsureDeletedAsync();
-            await _context.Database.EnsureCreatedAsync();
+            // Apply pending migrations
+            await _context.Database.MigrateAsync();
         }
         catch (Exception ex)
         {
@@ -102,6 +102,38 @@ public class ApplicationDbContextInitialiser
                 }
             });
 
+            await _context.SaveChangesAsync();
+        }
+
+        // Seed Inventory Intelligence demo data
+        if (!_context.Catalogs.Any())
+        {
+            var demoCatalog = new Catalog
+            {
+                Name = "Retail Products Demo",
+                Description = "Demo catalog with sample retail products for testing object detection",
+                IsActive = true
+            };
+
+            _context.Catalogs.Add(demoCatalog);
+            await _context.SaveChangesAsync();
+
+            // Add sample products matching COCO classes
+            var products = new[]
+            {
+                new Product { CatalogId = demoCatalog.Id, Sku = "BTL-001", Name = "Water Bottle", Category = "bottle" },
+                new Product { CatalogId = demoCatalog.Id, Sku = "CUP-001", Name = "Coffee Cup", Category = "cup" },
+                new Product { CatalogId = demoCatalog.Id, Sku = "CHR-001", Name = "Office Chair", Category = "chair" },
+                new Product { CatalogId = demoCatalog.Id, Sku = "KBD-001", Name = "Wireless Keyboard", Category = "keyboard" },
+                new Product { CatalogId = demoCatalog.Id, Sku = "MOU-001", Name = "Ergonomic Mouse", Category = "mouse" },
+                new Product { CatalogId = demoCatalog.Id, Sku = "LAP-001", Name = "Business Laptop", Category = "laptop" },
+                new Product { CatalogId = demoCatalog.Id, Sku = "PHN-001", Name = "Smartphone", Category = "cell phone" },
+                new Product { CatalogId = demoCatalog.Id, Sku = "BAG-001", Name = "Laptop Backpack", Category = "backpack" },
+                new Product { CatalogId = demoCatalog.Id, Sku = "UMB-001", Name = "Travel Umbrella", Category = "umbrella" },
+                new Product { CatalogId = demoCatalog.Id, Sku = "BOK-001", Name = "Notebook Journal", Category = "book" }
+            };
+
+            _context.Products.AddRange(products);
             await _context.SaveChangesAsync();
         }
     }

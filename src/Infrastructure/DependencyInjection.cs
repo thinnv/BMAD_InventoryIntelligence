@@ -3,6 +3,7 @@ using InventoryIntelligence.Domain.Constants;
 using InventoryIntelligence.Infrastructure.Data;
 using InventoryIntelligence.Infrastructure.Data.Interceptors;
 using InventoryIntelligence.Infrastructure.Identity;
+using InventoryIntelligence.Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -40,6 +41,10 @@ public static class DependencyInjection
 
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddTransient<IIdentityService, IdentityService>();
+
+        // ONNX Object Detection Service
+        builder.Services.Configure<OnnxOptions>(builder.Configuration.GetSection(OnnxOptions.SectionName));
+        builder.Services.AddSingleton<IObjectDetectionService, OnnxObjectDetectionService>();
 
         builder.Services.AddAuthorization(options =>
             options.AddPolicy(Policies.CanPurge, policy => policy.RequireRole(Roles.Administrator)));
