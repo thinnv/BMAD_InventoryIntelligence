@@ -1,4 +1,4 @@
-﻿using InventoryIntelligence.Application.Common.Interfaces;
+using InventoryIntelligence.Application.Common.Interfaces;
 
 namespace InventoryIntelligence.Application.TodoLists.Commands.UpdateTodoList;
 

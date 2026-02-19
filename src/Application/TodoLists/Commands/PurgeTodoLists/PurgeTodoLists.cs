@@ -1,4 +1,4 @@
-﻿using InventoryIntelligence.Application.Common.Interfaces;
+using InventoryIntelligence.Application.Common.Interfaces;
 using InventoryIntelligence.Application.Common.Security;
 using InventoryIntelligence.Domain.Constants;
 
@@ -17,10 +17,12 @@ public class PurgeTodoListsCommandHandler : IRequestHandler<PurgeTodoListsComman
         _context = context;
     }
 
-    public async Task Handle(PurgeTodoListsCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(PurgeTodoListsCommand request, CancellationToken cancellationToken)
     {
         _context.TodoLists.RemoveRange(_context.TodoLists);
 
         await _context.SaveChangesAsync(cancellationToken);
+
+        return Unit.Value;
     }
 }

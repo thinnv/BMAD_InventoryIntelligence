@@ -1,4 +1,4 @@
-﻿using InventoryIntelligence.Application.Common.Interfaces;
+using InventoryIntelligence.Application.Common.Interfaces;
 using InventoryIntelligence.Application.Common.Models;
 using InventoryIntelligence.Application.Common.Security;
 using InventoryIntelligence.Domain.Enums;
@@ -19,7 +19,7 @@ public class GetTodosQueryHandler : IRequestHandler<GetTodosQuery, TodosVm>
         _mapper = mapper;
     }
 
-    public async Task<TodosVm> Handle(GetTodosQuery request, CancellationToken cancellationToken)
+    public async ValueTask<TodosVm> Handle(GetTodosQuery request, CancellationToken cancellationToken)
     {
         return new TodosVm
         {

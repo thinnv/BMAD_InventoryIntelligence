@@ -1,4 +1,4 @@
-﻿namespace InventoryIntelligence.Application.Common.Models;
+namespace InventoryIntelligence.Application.Common.Models;
 
 public class Result
 {

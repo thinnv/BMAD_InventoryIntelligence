@@ -24,7 +24,7 @@ public class CreateProductCommandHandler : IRequestHandler<CreateProductCommand,
         _context = context;
     }
 
-    public async Task<int> Handle(CreateProductCommand request, CancellationToken cancellationToken)
+    public async ValueTask<int> Handle(CreateProductCommand request, CancellationToken cancellationToken)
     {
         var catalogExists = await _context.Catalogs
             .AnyAsync(c => c.Id == request.CatalogId, cancellationToken);

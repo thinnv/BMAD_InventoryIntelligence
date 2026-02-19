@@ -1,7 +1,7 @@
 ﻿using InventoryIntelligence.Domain.Constants;
 using InventoryIntelligence.Infrastructure.Data;
 using InventoryIntelligence.Infrastructure.Identity;
-using MediatR;
+using Mediator;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -35,7 +35,7 @@ public partial class Testing
         return await mediator.Send(request);
     }
 
-    public static async Task SendAsync(IBaseRequest request)
+    public static async Task SendAsync(IRequest request)
     {
         using var scope = _scopeFactory.CreateScope();
 

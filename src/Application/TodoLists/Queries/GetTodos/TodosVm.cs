@@ -1,4 +1,4 @@
-﻿using InventoryIntelligence.Application.Common.Models;
+using InventoryIntelligence.Application.Common.Models;
 
 namespace InventoryIntelligence.Application.TodoLists.Queries.GetTodos;
 

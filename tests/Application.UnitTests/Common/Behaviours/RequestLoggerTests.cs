@@ -1,6 +1,7 @@
 ﻿using InventoryIntelligence.Application.Common.Behaviours;
 using InventoryIntelligence.Application.Common.Interfaces;
 using InventoryIntelligence.Application.TodoItems.Commands.CreateTodoItem;
+using Mediator;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
@@ -26,9 +27,10 @@ public class RequestLoggerTests
     {
         _user.Setup(x => x.Id).Returns(Guid.NewGuid().ToString());
 
-        var requestLogger = new LoggingBehaviour<CreateTodoItemCommand>(_logger.Object, _user.Object, _identityService.Object);
+        var requestLogger = new LoggingBehaviour<CreateTodoItemCommand, int>(_logger.Object, _user.Object, _identityService.Object);
 
-        await requestLogger.Process(new CreateTodoItemCommand { ListId = 1, Title = "title" }, new CancellationToken());
+        var request = new CreateTodoItemCommand { ListId = 1, Title = "title" };
+        await requestLogger.Handle(request, CancellationToken.None, (r, ct) => ValueTask.FromResult(1));
 
         _identityService.Verify(i => i.GetUserNameAsync(It.IsAny<string>()), Times.Once);
     }
@@ -36,9 +38,10 @@ public class RequestLoggerTests
     [Test]
     public async Task ShouldNotCallGetUserNameAsyncOnceIfUnauthenticated()
     {
-        var requestLogger = new LoggingBehaviour<CreateTodoItemCommand>(_logger.Object, _user.Object, _identityService.Object);
+        var requestLogger = new LoggingBehaviour<CreateTodoItemCommand, int>(_logger.Object, _user.Object, _identityService.Object);
 
-        await requestLogger.Process(new CreateTodoItemCommand { ListId = 1, Title = "title" }, new CancellationToken());
+        var request = new CreateTodoItemCommand { ListId = 1, Title = "title" };
+        await requestLogger.Handle(request, CancellationToken.None, (r, ct) => ValueTask.FromResult(1));
 
         _identityService.Verify(i => i.GetUserNameAsync(It.IsAny<string>()), Times.Never);
     }

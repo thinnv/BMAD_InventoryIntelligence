@@ -1,4 +1,4 @@
-﻿namespace InventoryIntelligence.Application.Common.Exceptions;
+namespace InventoryIntelligence.Application.Common.Exceptions;
 
 public class ForbiddenAccessException : Exception
 {

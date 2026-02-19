@@ -30,7 +30,7 @@ public class RunDetectionCommandHandler : IRequestHandler<RunDetectionCommand, R
         _detectionService = detectionService;
     }
 
-    public async Task<RunDetectionResultDto> Handle(RunDetectionCommand request, CancellationToken cancellationToken)
+    public async ValueTask<RunDetectionResultDto> Handle(RunDetectionCommand request, CancellationToken cancellationToken)
     {
         var stopwatch = Stopwatch.StartNew();
 

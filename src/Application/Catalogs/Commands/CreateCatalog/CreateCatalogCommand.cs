@@ -21,7 +21,7 @@ public class CreateCatalogCommandHandler : IRequestHandler<CreateCatalogCommand,
         _context = context;
     }
 
-    public async Task<int> Handle(CreateCatalogCommand request, CancellationToken cancellationToken)
+    public async ValueTask<int> Handle(CreateCatalogCommand request, CancellationToken cancellationToken)
     {
         var catalog = new Catalog
         {

@@ -1,4 +1,4 @@
-﻿using InventoryIntelligence.Application.Common.Interfaces;
+using InventoryIntelligence.Application.Common.Interfaces;
 using InventoryIntelligence.Domain.Enums;
 
 namespace InventoryIntelligence.Application.TodoItems.Commands.UpdateTodoItemDetail;
@@ -23,7 +23,7 @@ public class UpdateTodoItemDetailCommandHandler : IRequestHandler<UpdateTodoItem
         _context = context;
     }
 
-    public async Task Handle(UpdateTodoItemDetailCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(UpdateTodoItemDetailCommand request, CancellationToken cancellationToken)
     {
         var entity = await _context.TodoItems
             .FindAsync(new object[] { request.Id }, cancellationToken);
@@ -35,5 +35,7 @@ public class UpdateTodoItemDetailCommandHandler : IRequestHandler<UpdateTodoItem
         entity.Note = request.Note;
 
         await _context.SaveChangesAsync(cancellationToken);
+
+        return Unit.Value;
     }
 }

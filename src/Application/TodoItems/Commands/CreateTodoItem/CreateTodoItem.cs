@@ -1,4 +1,4 @@
-﻿using InventoryIntelligence.Application.Common.Interfaces;
+using InventoryIntelligence.Application.Common.Interfaces;
 using InventoryIntelligence.Domain.Entities;
 using InventoryIntelligence.Domain.Events;
 
@@ -20,7 +20,7 @@ public class CreateTodoItemCommandHandler : IRequestHandler<CreateTodoItemComman
         _context = context;
     }
 
-    public async Task<int> Handle(CreateTodoItemCommand request, CancellationToken cancellationToken)
+    public async ValueTask<int> Handle(CreateTodoItemCommand request, CancellationToken cancellationToken)
     {
         var entity = new TodoItem
         {

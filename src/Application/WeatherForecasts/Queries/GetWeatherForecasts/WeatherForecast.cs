@@ -1,4 +1,4 @@
-﻿namespace InventoryIntelligence.Application.WeatherForecasts.Queries.GetWeatherForecasts;
+namespace InventoryIntelligence.Application.WeatherForecasts.Queries.GetWeatherForecasts;
 
 public class WeatherForecast
 {

@@ -1,4 +1,4 @@
-﻿using InventoryIntelligence.Domain.Events;
+using InventoryIntelligence.Domain.Events;
 using Microsoft.Extensions.Logging;
 
 namespace InventoryIntelligence.Application.TodoItems.EventHandlers;
@@ -12,10 +12,10 @@ public class TodoItemCompletedEventHandler : INotificationHandler<TodoItemComple
         _logger = logger;
     }
 
-    public Task Handle(TodoItemCompletedEvent notification, CancellationToken cancellationToken)
+    public ValueTask Handle(TodoItemCompletedEvent notification, CancellationToken cancellationToken)
     {
         _logger.LogInformation("InventoryIntelligence Domain Event: {DomainEvent}", notification.GetType().Name);
 
-        return Task.CompletedTask;
+        return default;
     }
 }

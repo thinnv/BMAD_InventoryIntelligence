@@ -1,4 +1,4 @@
-﻿using InventoryIntelligence.Domain.Entities;
+using InventoryIntelligence.Domain.Entities;
 
 namespace InventoryIntelligence.Application.Common.Models;
 

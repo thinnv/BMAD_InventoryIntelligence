@@ -22,7 +22,7 @@ public class UpdateCatalogCommandHandler : IRequestHandler<UpdateCatalogCommand>
         _context = context;
     }
 
-    public async Task Handle(UpdateCatalogCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(UpdateCatalogCommand request, CancellationToken cancellationToken)
     {
         var catalog = await _context.Catalogs.FindAsync([request.Id], cancellationToken);
 
@@ -36,5 +36,7 @@ public class UpdateCatalogCommandHandler : IRequestHandler<UpdateCatalogCommand>
         catalog.IsActive = request.IsActive;
 
         await _context.SaveChangesAsync(cancellationToken);
+
+        return Unit.Value;
     }
 }

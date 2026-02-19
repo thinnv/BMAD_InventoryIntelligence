@@ -24,7 +24,7 @@ public class GetDetectionHistoryQueryHandler : IRequestHandler<GetDetectionHisto
         _context = context;
     }
 
-    public async Task<PaginatedList<DetectionHistoryDto>> Handle(GetDetectionHistoryQuery request, CancellationToken cancellationToken)
+    public async ValueTask<PaginatedList<DetectionHistoryDto>> Handle(GetDetectionHistoryQuery request, CancellationToken cancellationToken)
     {
         var query = _context.DetectionRequests
             .Include(d => d.Catalog)

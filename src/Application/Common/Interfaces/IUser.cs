@@ -1,4 +1,4 @@
-﻿namespace InventoryIntelligence.Application.Common.Interfaces;
+namespace InventoryIntelligence.Application.Common.Interfaces;
 
 public interface IUser
 {

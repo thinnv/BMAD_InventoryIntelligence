@@ -1,4 +1,4 @@
-﻿namespace InventoryIntelligence.Application.TodoItems.Commands.UpdateTodoItem;
+namespace InventoryIntelligence.Application.TodoItems.Commands.UpdateTodoItem;
 
 public class UpdateTodoItemCommandValidator : AbstractValidator<UpdateTodoItemCommand>
 {

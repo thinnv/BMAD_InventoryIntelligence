@@ -1,4 +1,4 @@
-﻿namespace InventoryIntelligence.Application.Common.Security;
+namespace InventoryIntelligence.Application.Common.Security;
 
 /// <summary>
 /// Specifies the class this attribute is applied to requires authorization.

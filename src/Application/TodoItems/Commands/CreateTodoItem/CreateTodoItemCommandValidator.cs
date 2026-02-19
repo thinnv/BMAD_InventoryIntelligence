@@ -1,4 +1,4 @@
-﻿namespace InventoryIntelligence.Application.TodoItems.Commands.CreateTodoItem;
+namespace InventoryIntelligence.Application.TodoItems.Commands.CreateTodoItem;
 
 public class CreateTodoItemCommandValidator : AbstractValidator<CreateTodoItemCommand>
 {

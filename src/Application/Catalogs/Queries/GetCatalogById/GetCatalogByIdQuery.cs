@@ -16,7 +16,7 @@ public class GetCatalogByIdQueryHandler : IRequestHandler<GetCatalogByIdQuery, C
         _context = context;
     }
 
-    public async Task<CatalogDto> Handle(GetCatalogByIdQuery request, CancellationToken cancellationToken)
+    public async ValueTask<CatalogDto> Handle(GetCatalogByIdQuery request, CancellationToken cancellationToken)
     {
         var catalog = await _context.Catalogs
             .Include(c => c.Products)

@@ -16,7 +16,7 @@ public class DeleteCatalogCommandHandler : IRequestHandler<DeleteCatalogCommand>
         _context = context;
     }
 
-    public async Task Handle(DeleteCatalogCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(DeleteCatalogCommand request, CancellationToken cancellationToken)
     {
         var catalog = await _context.Catalogs
             .Include(c => c.Products)
@@ -29,5 +29,7 @@ public class DeleteCatalogCommandHandler : IRequestHandler<DeleteCatalogCommand>
 
         _context.Catalogs.Remove(catalog);
         await _context.SaveChangesAsync(cancellationToken);
+
+        return Unit.Value;
     }
 }

@@ -22,7 +22,7 @@ public class UpdateProductCommandHandler : IRequestHandler<UpdateProductCommand>
         _context = context;
     }
 
-    public async Task Handle(UpdateProductCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(UpdateProductCommand request, CancellationToken cancellationToken)
     {
         var product = await _context.Products.FindAsync([request.Id], cancellationToken);
 
@@ -34,5 +34,7 @@ public class UpdateProductCommandHandler : IRequestHandler<UpdateProductCommand>
         product.ImageUrl = request.ImageUrl;
 
         await _context.SaveChangesAsync(cancellationToken);
+
+        return Unit.Value;
     }
 }

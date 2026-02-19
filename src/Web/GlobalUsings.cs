@@ -1,3 +1,3 @@
 global using Ardalis.GuardClauses;
 global using InventoryIntelligence.Web.Infrastructure;
-global using MediatR;
+global using Mediator;

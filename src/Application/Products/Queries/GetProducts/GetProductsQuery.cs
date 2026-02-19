@@ -24,7 +24,7 @@ public class GetProductsQueryHandler : IRequestHandler<GetProductsQuery, Paginat
         _context = context;
     }
 
-    public async Task<PaginatedList<ProductDto>> Handle(GetProductsQuery request, CancellationToken cancellationToken)
+    public async ValueTask<PaginatedList<ProductDto>> Handle(GetProductsQuery request, CancellationToken cancellationToken)
     {
         var query = _context.Products
             .Include(p => p.Catalog)

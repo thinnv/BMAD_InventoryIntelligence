@@ -18,7 +18,7 @@ public class GetCatalogsQueryHandler : IRequestHandler<GetCatalogsQuery, IReadOn
         _context = context;
     }
 
-    public async Task<IReadOnlyList<CatalogBriefDto>> Handle(GetCatalogsQuery request, CancellationToken cancellationToken)
+    public async ValueTask<IReadOnlyList<CatalogBriefDto>> Handle(GetCatalogsQuery request, CancellationToken cancellationToken)
     {
         var query = _context.Catalogs.AsQueryable();
 
