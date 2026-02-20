@@ -8,6 +8,13 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace InventoryIntelligence.Web.Endpoints;
 
+public class RunDetectionRequest
+{
+    public int CatalogId { get; set; }
+    public float? ConfidenceThreshold { get; set; }
+    public IFormFile? Image { get; set; }
+}
+
 public class Detections : EndpointGroupBase
 {
     public override void Map(RouteGroupBuilder groupBuilder)
@@ -18,26 +25,24 @@ public class Detections : EndpointGroupBase
 
     public async Task<Results<Ok<RunDetectionResultDto>, NotFound, BadRequest<string>>> RunDetection(
         ISender sender,
-        [FromForm] int catalogId,
-        [FromForm] float? confidenceThreshold,
-        IFormFile image)
+        [FromForm] RunDetectionRequest request)
     {
-        if (image is null || image.Length == 0)
+        if (request.Image is null || request.Image.Length == 0)
         {
             return TypedResults.BadRequest("Image file is required.");
         }
 
         using var memoryStream = new MemoryStream();
-        await image.CopyToAsync(memoryStream);
+        await request.Image.CopyToAsync(memoryStream);
         var imageData = memoryStream.ToArray();
 
         try
         {
             var result = await sender.Send(new RunDetectionCommand
             {
-                CatalogId = catalogId,
+                CatalogId = 1,
                 ImageData = imageData,
-                ConfidenceThreshold = confidenceThreshold ?? 0.5f
+                ConfidenceThreshold = request.ConfidenceThreshold ?? 0.5f
             });
 
             return TypedResults.Ok(result);

@@ -312,7 +312,7 @@ export class CatalogsClient implements ICatalogsClient {
 }
 
 export interface IDetectionsClient {
-    runDetection(catalogId: number, confidenceThreshold: number | null | undefined, image: FileParameter | null | undefined): Observable<RunDetectionResultDto>;
+    runDetection(request: RunDetectionRequest): Observable<RunDetectionResultDto>;
     getDetectionHistory(catalogId: number | null | undefined, status: DetectionStatus | null | undefined, pageNumber: number | undefined, pageSize: number | undefined): Observable<PaginatedListOfDetectionHistoryDto>;
 }
 
@@ -329,22 +329,15 @@ export class DetectionsClient implements IDetectionsClient {
         this.baseUrl = baseUrl ?? "";
     }
 
-    runDetection(catalogId: number, confidenceThreshold: number | null | undefined, image: FileParameter | null | undefined): Observable<RunDetectionResultDto> {
+    runDetection(request: RunDetectionRequest): Observable<RunDetectionResultDto> {
         let url_ = this.baseUrl + "/api/Detections/analyze?";
-        if (catalogId === undefined || catalogId === null)
-            throw new globalThis.Error("The parameter 'catalogId' must be defined and cannot be null.");
+        if (request === undefined || request === null)
+            throw new globalThis.Error("The parameter 'request' must be defined and cannot be null.");
         else
-            url_ += "catalogId=" + encodeURIComponent("" + catalogId) + "&";
-        if (confidenceThreshold !== undefined && confidenceThreshold !== null)
-            url_ += "confidenceThreshold=" + encodeURIComponent("" + confidenceThreshold) + "&";
+            url_ += "request=" + encodeURIComponent("" + request) + "&";
         url_ = url_.replace(/[?&]$/, "");
 
-        const content_ = new FormData();
-        if (image !== null && image !== undefined)
-            content_.append("image", image.data, image.fileName ? image.fileName : "image");
-
         let options_ : any = {
-            body: content_,
             observe: "response",
             responseType: "blob",
             headers: new HttpHeaders({
@@ -1760,6 +1753,50 @@ export interface IMatchedProductDto {
     name?: string;
 }
 
+export class RunDetectionRequest implements IRunDetectionRequest {
+    catalogId?: number;
+    confidenceThreshold?: number | undefined;
+    image?: string | undefined;
+
+    constructor(data?: IRunDetectionRequest) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.catalogId = _data["catalogId"];
+            this.confidenceThreshold = _data["confidenceThreshold"];
+            this.image = _data["image"];
+        }
+    }
+
+    static fromJS(data: any): RunDetectionRequest {
+        data = typeof data === 'object' ? data : {};
+        let result = new RunDetectionRequest();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["catalogId"] = this.catalogId;
+        data["confidenceThreshold"] = this.confidenceThreshold;
+        data["image"] = this.image;
+        return data;
+    }
+}
+
+export interface IRunDetectionRequest {
+    catalogId?: number;
+    confidenceThreshold?: number | undefined;
+    image?: string | undefined;
+}
+
 export class PaginatedListOfDetectionHistoryDto implements IPaginatedListOfDetectionHistoryDto {
     items?: DetectionHistoryDto[];
     pageNumber?: number;
@@ -2708,11 +2745,6 @@ export interface IWeatherForecast {
     temperatureC?: number;
     temperatureF?: number;
     summary?: string;
-}
-
-export interface FileParameter {
-    data: any;
-    fileName: string;
 }
 
 export class SwaggerException extends Error {

@@ -14,6 +14,13 @@
     <ProjectReference Include="..\ServiceDefaults\InventoryIntelligence.ServiceDefaults.csproj" />
   </ItemGroup>
 
+  <!-- Copy ONNX model files to output -->
+  <ItemGroup>
+    <Content Include="Models\**\*" Exclude="Models\README.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" />
     <PackageReference Include="Azure.Identity" />

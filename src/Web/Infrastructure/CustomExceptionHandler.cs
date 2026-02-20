@@ -17,6 +17,7 @@ public class CustomExceptionHandler : IExceptionHandler
                 { typeof(NotFoundException), HandleNotFoundException },
                 { typeof(UnauthorizedAccessException), HandleUnauthorizedAccessException },
                 { typeof(ForbiddenAccessException), HandleForbiddenAccessException },
+                { typeof(BadHttpRequestException), HandleBadHttpRequestException },
             };
     }
 
@@ -82,6 +83,21 @@ public class CustomExceptionHandler : IExceptionHandler
             Status = StatusCodes.Status403Forbidden,
             Title = "Forbidden",
             Type = "https://tools.ietf.org/html/rfc7231#section-6.5.3"
+        });
+    }
+
+    private async Task HandleBadHttpRequestException(HttpContext httpContext, Exception ex)
+    {
+        var exception = (BadHttpRequestException)ex;
+
+        httpContext.Response.StatusCode = exception.StatusCode;
+
+        await httpContext.Response.WriteAsJsonAsync(new ProblemDetails
+        {
+            Status = exception.StatusCode,
+            Type = "https://tools.ietf.org/html/rfc7231#section-6.5.1",
+            Title = "Bad request.",
+            Detail = exception.Message
         });
     }
 }

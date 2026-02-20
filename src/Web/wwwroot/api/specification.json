@@ -181,42 +181,15 @@
         "operationId": "RunDetection",
         "parameters": [
           {
-            "name": "catalogId",
+            "name": "request",
             "in": "query",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int32"
+              "$ref": "#/components/schemas/RunDetectionRequest"
             },
             "x-position": 1
-          },
-          {
-            "name": "confidenceThreshold",
-            "in": "query",
-            "schema": {
-              "type": "number",
-              "format": "float",
-              "nullable": true
-            },
-            "x-position": 2
           }
         ],
-        "requestBody": {
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "image": {
-                    "type": "string",
-                    "format": "binary",
-                    "nullable": true
-                  }
-                }
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "",
@@ -1013,6 +986,26 @@
           },
           "name": {
             "type": "string"
+          }
+        }
+      },
+      "RunDetectionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "catalogId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "confidenceThreshold": {
+            "type": "number",
+            "format": "float",
+            "nullable": true
+          },
+          "image": {
+            "type": "string",
+            "format": "binary",
+            "nullable": true
           }
         }
       },
